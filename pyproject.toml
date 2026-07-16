@@ -1,0 +1,63 @@
+[tool.ruff]
+
+# Longueur de ligne (aligné par défaut avec Black)
+
+line-length = 100
+
+# Version cible de Python
+
+target-version = "py310"
+
+# Dossiers à exclure du linting
+
+exclude = [".git", ".venv", "__pycache__", "build", "dist"]
+
+
+[tool.ruff.lint]
+
+# Règles activées
+
+select = [
+
+    "E",   # pycodestyle errors
+
+    "W",   # pycodestyle warnings
+
+    "F",   # pyflakes
+
+    "I",   # isort (tri des imports)
+
+    "N",   # pep8-naming
+
+    "UP",  # pyupgrade
+
+    "B",   # flake8-bugbear
+
+    "C4",  # flake8-comprehensions
+
+    "SIM", # flake8-simplify
+
+]
+
+# Règles ignorées
+
+ignore = ["E501"]  # Longueur de ligne (gérée par le formateur)
+
+fixable = ["ALL"]  # Correction automatique possible pour toutes les règles
+
+
+[tool.ruff.lint.per-file-ignores]
+
+"__init__.py" = ["F401"]  # Imports non utilisés tolérés dans les __init__
+
+
+[tool.ruff.format]
+
+quote-style = "double"    # Guillemets doubles
+
+indent-style = "space"    # Indentation avec des espaces
+
+[dependency-groups]
+dev = [
+    "ruff>=0.15.21",
+]
